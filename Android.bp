@@ -1,2 +1,55 @@
 soong_namespace {
 }
+install_symlink {
+}
+
+install_symlink {
+}
+
+install_symlink {
+    vendor: true,
+}
+
+install_symlink {
+    vendor: true,
+}
+
+install_symlink {
+    vendor: true,
+}
+
+install_symlink {
+    vendor: true,
+}
+
+install_symlink {
+    vendor: true,
+}
+
+install_symlink {
+    vendor: true,
+}
+
+install_symlink {
+    vendor: true,
+}
+
+install_symlink {
+    vendor: true,
+}
+
+install_symlink {
+    vendor: true,
+}
+
+install_symlink {
+    vendor: true,
+}
+
+// Remote processor images, under the kernel firmware search path
+install_symlink {
+    name: "firmware_image_symlink",
+    vendor: true,
+    installed_location: "firmware/image",
+    symlink_target: "/vendor/firmware_mnt/image",
+}
