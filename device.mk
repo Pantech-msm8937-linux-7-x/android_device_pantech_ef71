@@ -178,9 +178,7 @@ EF71_PRODUCT_PACKAGES += \
 
 # Health
 EF71_PRODUCT_PACKAGES += \
-    android.hardware.health@2.1-impl \
-    android.hardware.health@2.1-service \
-    vendor.lineage.health-service.default
+    android.hardware.health-service.qti_recovery
 
 # HIDL
 EF71_PRODUCT_PACKAGES += \
