@@ -156,5 +156,6 @@ vendor.usb.controller=msm_hsusb
 
 ro.hardware.egl=mesa
 ro.hardware.gralloc=minigbm_msm
+vendor.minigbm.debug=nocompression
 ro.hardware.hwcomposer=drm
 ro.opengles.version=196608
