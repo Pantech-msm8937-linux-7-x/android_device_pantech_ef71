@@ -158,6 +158,8 @@ vendor.usb.controller=msm_hsusb
 ro.hardware.audio.primary=tinyhal
 
 ro.hardware.egl=mesa
+ro.hardware.vulkan=freedreno
+ro.hwui.use_vulkan=true
 ro.hardware.gralloc=minigbm_msm
 vendor.minigbm.debug=nocompression
 ro.hardware.hwcomposer=drm
