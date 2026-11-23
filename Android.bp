@@ -26,26 +26,6 @@ install_symlink {
     vendor: true,
 }
 
-install_symlink {
-    vendor: true,
-}
-
-install_symlink {
-    vendor: true,
-}
-
-install_symlink {
-    vendor: true,
-}
-
-install_symlink {
-    vendor: true,
-}
-
-install_symlink {
-    vendor: true,
-}
-
 // Remote processor images, under the kernel firmware search path
 install_symlink {
     name: "firmware_image_symlink",
