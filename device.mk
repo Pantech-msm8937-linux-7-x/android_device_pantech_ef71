@@ -408,6 +408,7 @@ EF71_PRODUCT_PACKAGES += \
     libwpa_client \
     hostapd \
     wificond \
+    SettingsOverlayEF71 \
     wpa_supplicant
 
 # The driver commands of wpa_supplicant (BOARD_WPA_SUPPLICANT_PRIVATE_LIB),
