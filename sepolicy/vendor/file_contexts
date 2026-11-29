@@ -75,7 +75,7 @@
 /(vendor|system/vendor)/bin/hw/android\.hardware\.lights-service\.ef71                    u:object_r:hal_light_default_exec:s0
 /(vendor|system/vendor)/bin/hw/android\.hardware\.thermal@2\.0-service\.qti\.ef71	u:object_r:hal_thermal_default_exec:s0
 /(vendor|system/vendor)/bin/hw/android\.hardware\.gatekeeper@1\.0-service\.software	u:object_r:hal_gatekeeper_default_exec:s0
-/(vendor|system/vendor)/bin/hw/android\.hardware\.media\.c2@1\.2-service-v4l2(-32|-64)?	u:object_r:mediacodec_exec:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.media\.c2-service-v4l2	u:object_r:mediacodec_exec:s0
 
 # Graphics: Mesa and minigbm. Their own policies only know /vendor, not the
 # /system/vendor this vendor tree lives in.
@@ -85,6 +85,7 @@
 /(vendor|system/vendor)/lib(64)?/hw/gralloc\.minigbm_msm\.so			u:object_r:same_process_hal_file:s0
 /(vendor|system/vendor)/lib(64)?/hw/android\.hardware\.graphics\.mapper@4\.0-impl\.minigbm_msm\.so	u:object_r:same_process_hal_file:s0
 /(vendor|system/vendor)/bin/hw/android\.hardware\.graphics\.allocator@4\.0-service\.minigbm_msm	u:object_r:hal_graphics_allocator_default_exec:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.composer\.hwc3-service\.drm	u:object_r:hal_graphics_composer_default_exec:s0
 # The render node Mesa opens, untrusted apps among them, which may not use
 # a graphics_device; card0 stays the composer's
 /dev/dri						u:object_r:gpu_device:s0

@@ -65,7 +65,6 @@ PRODUCT_COPY_FILES += \
 
 # ANT+
 EF71_PRODUCT_PACKAGES += \
-    AntHalService \
     com.dsi.ant@1.0.vendor
 
 
@@ -121,10 +120,6 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/camera/pantech_camera_ws10.xml:$(TARGET_COPY_OUT_VENDOR)/etc/camera/pantech_camera_ws10.xml \
     $(LOCAL_PATH)/configs/camera/s5k5e2_chromatix.xml:$(TARGET_COPY_OUT_VENDOR)/etc/camera/s5k5e2_chromatix.xml
 
-# Configstore (msm-4.19)
-EF71_PRODUCT_PACKAGES += \
-    disable_configstore
-
 # Firmware
 EF71_PRODUCT_PACKAGES += \
     firmware_image_symlink
@@ -132,14 +127,12 @@ EF71_PRODUCT_PACKAGES += \
 # Display (mainline: DRM/KMS through drm_hwcomposer, buffers from minigbm,
 # GPU through Mesa freedreno)
 EF71_PRODUCT_PACKAGES += \
-    android.hardware.graphics.composer@2.4-service \
-    hwcomposer.drm \
+    android.hardware.composer.hwc3-service.drm \
     android.hardware.graphics.allocator@4.0-service.minigbm_msm \
     android.hardware.graphics.mapper@4.0-impl.minigbm_msm \
     gralloc.minigbm_msm \
     mesa3d \
-    vulkan.freedreno \
-    android.frameworks.displayservice@1.0.vendor
+    vulkan.freedreno
 
 # DRM
 EF71_PRODUCT_PACKAGES += \
@@ -258,7 +251,7 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/media/media_codecs_c2_venus.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_c2.xml
 
 EF71_PRODUCT_PACKAGES += \
-    android.hardware.media.c2@1.2-service-v4l2 \
+    android.hardware.media.c2-service-v4l2 \
     libc2plugin_store
 
 PRODUCT_COPY_FILES += \
@@ -408,7 +401,7 @@ EF71_PRODUCT_PACKAGES += \
 # The default Wi-Fi HAL, with a vendor HAL of our own for wcn36xx: the
 # framework sets the country code of the hotspot through it
 EF71_PRODUCT_PACKAGES += \
-    android.hardware.wifi@1.0-service \
+    android.hardware.wifi-service \
     wifi_vendor_hal_ef71.xml \
     libwpa_client \
     hostapd \

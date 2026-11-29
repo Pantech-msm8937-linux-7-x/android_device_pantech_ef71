@@ -215,9 +215,9 @@ service vendor.wlan_mac /vendor/bin/init.ef71.wlan_mac.sh
     oneshot
     disabled
 
-# Venus V4L2 Codec2 HAL: run the 64-bit service, in the camera group that owns
-# the /dev/video* nodes the Venus codecs share with the camera
-service android-hardware-media-c2-v4l2-hal-1-2 /vendor/bin/hw/android.hardware.media.c2@1.2-service-v4l2-64
+# Venus V4L2 Codec2 HAL: in the camera group that owns the /dev/video* nodes
+# the Venus codecs share with the camera
+service android-hardware-media-c2-v4l2-hal /vendor/bin/hw/android.hardware.media.c2-service-v4l2
     override
     class hal
     user media
