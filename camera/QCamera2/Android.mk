@@ -77,9 +77,10 @@ endif
 
 # The HAL runs in the vendor camera provider: take vsync from the display
 # service HIDL instead of libgui (VNDK-private). QCameraDisplay comes from
-# CAF LA.UM.7, which has that path.
+# CAF LA.UM.7, which has that path. The Lineage one, served by SurfaceFlinger:
+# the AOSP one is gone.
 USE_DISPLAY_SERVICE := true
-LOCAL_CFLAGS += -DUSE_DISPLAY_SERVICE
+LOCAL_CFLAGS += -DUSE_DISPLAY_SERVICE -DUSE_LINEAGE_DISPLAYSERVICE
 
 #LOCAL_CFLAGS += -std=c++11 -std=gnu++0x
 
@@ -142,7 +143,7 @@ ifneq ($(TARGET_KERNEL_VERSION),$(filter $(TARGET_KERNEL_VERSION),3.18 4.4 4.9))
 LOCAL_SHARED_LIBRARIES += libion
 endif
 ifeq ($(USE_DISPLAY_SERVICE),true)
-LOCAL_SHARED_LIBRARIES += android.frameworks.displayservice@1.0 libhidlbase libhidltransport
+LOCAL_SHARED_LIBRARIES += lineage.frameworks.displayservice@1.0 libhidlbase
 else
 LOCAL_SHARED_LIBRARIES += libgui
 endif

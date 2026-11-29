@@ -86,6 +86,8 @@ TARGET_TS_MAKEUP := true
 
 # Display
 TARGET_SCREEN_DENSITY := 480
+# The vsync of the camera HAL, through lineage.frameworks.displayservice
+$(call soong_config_set_bool,surfaceflinger,register_displayservice,true)
 TARGET_USES_GRALLOC1 := true
 TARGET_USES_GRALLOC4 := true
 TARGET_USES_HWC2 := true
