@@ -125,6 +125,7 @@ TARGET_RECOVERY_DEVICE_MODULES := init_pantech_ef71
 
 # OTA
 TARGET_OTA_ASSERT_DEVICE := ef71,IM-100,IM-100S
+AB_OTA_UPDATER := false
 
 # Partitions: no vendor partition, the vendor tree lives in /system/vendor
 TARGET_COPY_OUT_VENDOR := system/vendor
