@@ -1273,8 +1273,6 @@ namespace implementation {
 	ThermalConfig::ThermalConfig():cmnInst()
 	{
 		std::unordered_map<int, std::vector<struct target_therm_cfg>>::const_iterator it;
-		std::vector<struct target_therm_cfg>::iterator it_vec;
-		bool bcl_defined = false;
 		std::string soc_val;
 
 		if (cmnInst.readFromFile(socIDPath, soc_val) <= 0) {
@@ -1292,11 +1290,6 @@ namespace implementation {
 			return;
 		}
 		thermalConfig = add_target_config(soc_id, it->second);
-		for (it_vec = thermalConfig.begin();
-				it_vec != thermalConfig.end(); it_vec++) {
-			if (it_vec->type == TemperatureType::BCL_PERCENTAGE)
-				bcl_defined = true;
-		}
 
 		thermalConfig.push_back(bat_conf);
 /*
