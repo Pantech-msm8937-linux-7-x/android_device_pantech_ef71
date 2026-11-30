@@ -230,3 +230,8 @@ service android-hardware-media-c2-v4l2-hal /vendor/bin/hw/android.hardware.media
 # of the size chosen in the zram settings (in GiB, none for 0)
 on property:persist.sys.zram_enabled=1
     swapon_all /vendor/etc/zram/fstab.zram.${persist.sys.zram_size:-4}
+
+# No metadata partition: the aconfig flag storage and the rest of /metadata
+# live in memory, rebuilt on every boot
+on early-init
+    mount tmpfs tmpfs /metadata nosuid nodev noexec rootcontext=u:object_r:metadata_file:s0,mode=0755
