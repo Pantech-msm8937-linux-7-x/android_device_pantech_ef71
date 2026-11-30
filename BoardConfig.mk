@@ -83,6 +83,9 @@ BOARD_ANT_WIRELESS_DEVICE := "vfs-prerelease"
 BOARD_QTI_CAMERA_32BIT_ONLY := true
 TARGET_SUPPORT_HAL1 := false
 TARGET_TS_MAKEUP := true
+# The camera stacks allocate from the msm ION heaps: Android 17 builds
+# libion as a stub unless asked for the legacy implementation
+$(call soong_config_set_bool,libion,legacy_impl,true)
 
 # Display
 TARGET_SCREEN_DENSITY := 480
