@@ -203,5 +203,16 @@ ro.vendor.v4l2_codec2.decode_concurrent_instances=8
 ro.vendor.v4l2_codec2.encode_concurrent_instances=8
 debug.stagefright.c2-poolmask=0xf50000
 
+# The V4L2 Codec2 HAL serves AIDL only, which the framework skips below
+# vendor API level 202404 unless selected
+media.c2.hal.selection=aidl
+
+# The V4L2 Codec2 HAL lists only the codecs turned on here: those of Venus
+# in media_codecs_c2.xml
+ro.vendor.v4l2_codec2.decoder.supported.h264=true
+ro.vendor.v4l2_codec2.decoder.supported.hevc=true
+ro.vendor.v4l2_codec2.decoder.supported.vp8=true
+ro.vendor.v4l2_codec2.encoder.supported.h264=true
+
 # Memory: ZRAM (the fstab), which the framework toggles through this
 persist.sys.zram_enabled=1
