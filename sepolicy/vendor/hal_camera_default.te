@@ -5,3 +5,7 @@ get_prop(hal_camera_default, bootanim_system_prop)
 # QCamera2 checks persist.debug.* switches, which vendor code may not
 # read; it runs with the defaults
 dontaudit hal_camera_default persist_debug_prop:file r_file_perms;
+
+# QCamera2 allocates its buffers from the msm ION heaps, which the Android
+# 17 platform policy no longer allows any domain
+allow hal_camera_default ion_device:chr_file rw_file_perms;
