@@ -95,6 +95,8 @@
 # a graphics_device; card0 stays the composer's
 /dev/dri						u:object_r:gpu_device:s0
 /dev/dri/renderD[0-9]+					u:object_r:gpu_device:s0
+# sepolicy-legacy-um names renderD128 itself as a graphics_device
+/dev/dri/renderD128					u:object_r:gpu_device:s0
 
 # Input devices
 /(vendor|system/vendor)/usr/idc(/.*)?                         u:object_r:vendor_idc_file:s0
