@@ -87,6 +87,9 @@
 /(vendor|system/vendor)/bin/hw/android\.hardware\.graphics\.allocator@4\.0-service\.minigbm_msm	u:object_r:hal_graphics_allocator_default_exec:s0
 # The render node Mesa opens, untrusted apps among them, which may not use
 # a graphics_device; card0 stays the composer's
+# The msm ION heaps of the camera stacks, the platform no longer labels them
+/dev/ion						u:object_r:ion_device:s0
+
 /dev/dri						u:object_r:gpu_device:s0
 /dev/dri/renderD[0-9]+					u:object_r:gpu_device:s0
 
