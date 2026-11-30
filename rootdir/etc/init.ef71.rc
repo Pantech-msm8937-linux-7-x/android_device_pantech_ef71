@@ -134,7 +134,6 @@ on post-fs
     # Korean carriers attach on the IMS APN (see init.ef71.apn.sh)
     mount none /vendor/etc/ef71_apns-conf.xml /product/etc/apns-conf.xml bind
 
-# After early-boot, which loads the LP5523 driver
 on boot
     # LP5523 notification and key LEDs
     chown system system /sys/class/leds/red/brightness
@@ -201,7 +200,7 @@ on early-boot
         q6mvm q6cvs q6cvp q6voice-dai \
         soundwire-qcom snd-soc-wsa881x snd-soc-wcd9335 snd-soc-apq8096 \
         nq-nci \
-        leds-qcom-flash-v1 leds-lp5523-pantech cpu_input_boost \
+        leds-qcom-flash-v1 cpu_input_boost \
         radio-iris radio-iris-transport
     # The sensor daemon hands the registry from persist to the ADSP, which
     # reports no sensors until then: get it going before the HAL asks
