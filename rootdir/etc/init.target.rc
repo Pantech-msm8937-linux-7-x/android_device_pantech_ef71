@@ -113,6 +113,13 @@ service vendor.wcnss-service /system/vendor/bin/wcnss_service
     group system wifi radio
     oneshot
 
+# Pet the APSS watchdog (qcom_wdt, 31 s at most): a hung system resets in
+# 30 s instead of staying dead with only the charge LED alive
+service watchdogd /system/bin/watchdogd 10 20
+    class core
+    oneshot
+    seclabel u:r:watchdogd:s0
+
 service vendor-sensor-sh /vendor/bin/init.qcom.sensors.sh
     class core
     user root
