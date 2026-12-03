@@ -1,0 +1,19 @@
+//
+// The Lineage APN list with the initial attach APN of the Korean VoLTE
+// carriers set to the IMS APN, bind mounted over it by init.ef71.rc
+//
+
+genrule {
+    name: "ef71_apns-conf",
+    srcs: [":apns-conf"],
+    tool_files: ["ef71-apns.sh"],
+    out: ["ef71_apns-conf.xml"],
+    cmd: "$(location ef71-apns.sh) $(in) $(out)",
+}
+
+prebuilt_etc {
+    name: "ef71_apns-conf.xml",
+    vendor: true,
+    src: ":ef71_apns-conf",
+    filename: "ef71_apns-conf.xml",
+}
