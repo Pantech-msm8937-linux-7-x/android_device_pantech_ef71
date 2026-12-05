@@ -63,6 +63,10 @@ BOARD_KERNEL_CMDLINE += firmware_class.path=/vendor/firmware
 BOARD_KERNEL_CMDLINE += drm_kms_helper.fbdev_emulation=0
 # BAM-DMUX as the rmnet_bam devices netmgrd configures
 BOARD_KERNEL_CMDLINE += qcom_bam_dmux.rmnet_bam=1
+# No eviction of the GPU buffers to swap: under memory pressure a submit
+# waited on them to be read back, the frames of Sling Shot Extreme for
+# tens of seconds. As the stock kgsl, which keeps them in memory.
+BOARD_KERNEL_CMDLINE += msm.enable_eviction=0
 BOARD_KERNEL_IMAGE_NAME := Image.gz
 # The Pantech aboot picks the DTB appended to the kernel by board id
 BOARD_KERNEL_APPEND_DTBS := qcom/msm8937-pantech-ef71.dtb
