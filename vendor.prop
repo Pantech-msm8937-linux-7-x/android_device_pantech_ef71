@@ -213,6 +213,9 @@ ro.vendor.v4l2_codec2.decoder.supported.h264=true
 ro.vendor.v4l2_codec2.decoder.supported.hevc=true
 ro.vendor.v4l2_codec2.decoder.supported.vp8=true
 ro.vendor.v4l2_codec2.encoder.supported.h264=true
+# Venus takes the size of the bitstream buffers the client asks for: 2 MiB
+# each is enough up to 1080p, not the 16 MiB of the HAL (128 MiB a stream)
+ro.vendor.v4l2_codec2.decoder.input_buffer_size=2097152
 
 # Memory: ZRAM (the fstab), which the framework toggles through this
 persist.sys.zram_enabled=1
