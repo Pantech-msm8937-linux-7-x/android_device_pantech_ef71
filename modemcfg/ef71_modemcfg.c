@@ -46,6 +46,11 @@
 
 #include <linux/rpmsg.h>
 
+/* The UAPI headers of Android 12 predate it */
+#ifndef RPMSG_ADDR_ANY
+#define RPMSG_ADDR_ANY 0xFFFFFFFF
+#endif
+
 #include <android/log.h>
 
 #define TAG "ef71-modemcfg"
