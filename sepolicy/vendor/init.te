@@ -18,3 +18,7 @@ dontaudit init { debugfs_bootreceiver_tracing debugfs_wifi_tracing }:dir { add_n
 
 # The discard limit init.rc sets on the disk of userdata
 allow init sysfs_emmc:file w_file_perms;
+
+# init.ef71.rc hides the CDMA feature from SIMs without CDMA by binding an
+# empty permissions file over the vendor one
+allow init vendor_configs_file:file mounton;
