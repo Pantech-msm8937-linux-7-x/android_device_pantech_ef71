@@ -1,1 +1,4 @@
 allow hal_power_default sysfs_tap_to_wake:file rw_file_perms;
+
+# The display config service of the QTI composer, which is not in the build
+dontaudit hal_power_default default_android_service:service_manager find;

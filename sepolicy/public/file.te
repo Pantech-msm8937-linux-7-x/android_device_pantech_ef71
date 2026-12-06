@@ -1,0 +1,2 @@
+# The eMMC: its revision and statistics, the queue limits init sets
+type sysfs_emmc, fs_type, sysfs_type;

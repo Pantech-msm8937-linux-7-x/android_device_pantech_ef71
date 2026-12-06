@@ -1,0 +1,2 @@
+# The resolver reads /system/etc/hosts for the names of the assistance servers
+allow location system_file:file r_file_perms;
