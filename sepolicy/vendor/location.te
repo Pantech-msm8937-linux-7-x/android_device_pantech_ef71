@@ -1,2 +1,3 @@
-# The resolver reads /system/etc/hosts for the names of the assistance servers
-allow location system_file:file r_file_perms;
+# The resolver looks at /system/etc/hosts for the names of the assistance
+# servers, which vendor processes may not read on Android 12: DNS answers
+dontaudit location system_file:file r_file_perms;
