@@ -34,3 +34,15 @@ allow appdomain -isolated_app_all vendor_minigbm_debug_prop:file { getattr map o
 
 #============= mediaswcodec ==============
 allow mediaswcodec vendor_minigbm_debug_prop:file { getattr map open read };
+
+#============= mediacodec ==============
+allow mediacodec vendor_minigbm_debug_prop:file { getattr map open read };
+
+#============= mediaserver ==============
+allow mediaserver vendor_minigbm_debug_prop:file { getattr map open read };
+
+#============= cameraserver ==============
+allow cameraserver vendor_minigbm_debug_prop:file { getattr map open read };
+
+#============= hal_camera_default ==============
+allow hal_camera_default vendor_minigbm_debug_prop:file { getattr map open read };
