@@ -157,8 +157,8 @@ TARGET_USERIMAGES_USE_F2FS := true
 BOARD_USES_QCOM_HARDWARE := true
 
 # Power
-TARGET_POWERHAL_MODE_EXT := $(DEVICE_PATH)/power/power-mode.cpp
-TARGET_USES_INTERACTION_BOOST := true
+$(call soong_config_set,qtipower,mode_ext_lib,//$(DEVICE_PATH)/power:libpower_mode_ext_ef71)
+$(call soong_config_set_bool,qtipower,interaction_boost,true)
 
 # Properties
 TARGET_SYSTEM_PROP += $(DEVICE_PATH)/system.prop
