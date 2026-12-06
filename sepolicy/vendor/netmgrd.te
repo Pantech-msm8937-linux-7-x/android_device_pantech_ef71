@@ -3,3 +3,6 @@ typeattribute netmgrd vendor_executes_system_violators;
 set_prop(netmgrd, vendor_xlat_prop)
 
 allow netmgrd system_file:file { execute execute_no_trans getattr open read };
+
+# The rmnet links are made and set up over rtnetlink
+allowxperm netmgrd self:netlink_route_socket nlmsg priv_route_socket_nlmsgs;

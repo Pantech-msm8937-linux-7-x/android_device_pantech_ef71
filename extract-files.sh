@@ -65,6 +65,12 @@ function blob_fixup() {
         | vendor/lib/libubifocus.so)
             "${PATCHELF}" --replace-needed "libstdc++.so" "libstdc++_vendor.so" "${2}"
             ;;
+        vendor/bin/netmgrd)
+            "${PATCHELF}" --add-needed "libshim_netmgrd.so" "${2}"
+            ;;
+        vendor/bin/hw/qcrild)
+            "${PATCHELF}" --add-needed "libshim_qcrild.so" "${2}"
+            ;;
         vendor/lib64/libwvhidl.so|vendor/lib64/mediadrm/libwvdrmengine.so)
             "${PATCHELF}" --replace-needed "libcrypto.so" "libcrypto-v33.so" "${2}"
             sed -i 's|libprotobuf-cpp-lite-3.9.1.so|libprotobuf-cpp-full-3.9.1.so|g' "${2}"
