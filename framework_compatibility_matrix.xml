@@ -1024,4 +1024,8 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
             <instance>default</instance>
         </interface>
     </hal>
+    <!-- The mainline kernel: Android 12 only knows the requirements of 4.14
+         to 5.10, and finds the vendor interface incompatible with any other
+         kernel, which shows a warning at every boot. -->
+    <kernel version="7.3.0" level="6"/>
 </compatibility-matrix>
