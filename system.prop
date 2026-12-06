@@ -18,7 +18,9 @@ audio.deep_buffer.media=true
 ro.af.client_heap_size_kbyte=7168
 af.fast_track_multiplier=1
 vendor.mm.enable.qcom_parser=4194303
-media.stagefright.thumbnail.prefer_hw_codecs=true
+# Thumbnails hand the decoder bitstream buffers of the size of each sample,
+# which the V4L2 decoder cannot import: decode them in software at once
+media.stagefright.thumbnail.prefer_hw_codecs=false
 persist.mm.sta.enable=0
 persist.timed.enable=true
 ro.qualcomm.svi=1
