@@ -43,3 +43,7 @@ dontaudit vendor_init debugfs:lnk_file read;
 
 # init.ef71.rc clears the camera sensor flag before the daemon probes
 set_prop(vendor_init, vendor_ef71_camera_prop)
+
+# init.ef71.rc reboots for the modem settings init.ef71.apn.sh wrote for a
+# new SIM, which the modem only reads at boot
+set_prop(vendor_init, powerctl_prop)
