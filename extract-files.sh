@@ -53,6 +53,14 @@ if [ -z "${SRC}" ]; then
     SRC="adb"
 fi
 
+            ;;
+        vendor/bin/netmgrd)
+            "${PATCHELF}" --add-needed "libshim_netmgrd.so" "${2}"
+            ;;
+        vendor/bin/hw/qcrild)
+            "${PATCHELF}" --add-needed "libshim_qcrild.so" "${2}"
+            ;;
+            ;;
 # Initialize the helper
 setup_vendor "${DEVICE}" "${VENDOR}" "${LINEAGE_ROOT}" false "${CLEAN_VENDOR}"
 
