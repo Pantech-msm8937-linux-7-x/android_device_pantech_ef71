@@ -49,9 +49,20 @@ on post-fs-data
     chmod 0664 /mnt/vendor/persist/sensors/sensors_settings
 
 
+# The HAL counts the cameras once, from the media devices the daemon makes
+# as it probes the sensors: restart the provider once the second one is up
 on property:init.svc.vendor.qcamerasvr=running
-    exec /bin/sleep 1s
+    setprop vendor.ef71.camera_sensors_up 0
+    start vendor.ef71-camera
+
+on property:vendor.ef71.camera_sensors_up=1
     restart vendor.camera-provider-2-4
+
+service vendor.ef71-camera /vendor/bin/init.ef71.camera.sh
+    user system
+    group system camera
+    disabled
+    oneshot
 
 # Charger
 on property:ro.bootmode=charger && property:init.svc.vendor.qcom-post-boot=stopped

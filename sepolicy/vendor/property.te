@@ -1,6 +1,9 @@
 # EF71 SIM provisioning (init.ef71.apn.sh)
 vendor_internal_prop(vendor_ef71_sim_prop)
 
+# EF71 camera sensors probed (init.ef71.camera.sh)
+vendor_internal_prop(vendor_ef71_camera_prop)
+
 # Knobs the QTI data service apps read
 vendor_public_prop(vendor_data_app_prop)
 

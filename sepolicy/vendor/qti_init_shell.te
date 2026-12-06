@@ -7,6 +7,10 @@ allow qti_init_shell smd_device:chr_file rw_file_perms;
 allow qti_init_shell vendor_radio_data_file:dir rw_dir_perms;
 allow qti_init_shell vendor_radio_data_file:file create_file_perms;
 
+# init.ef71.camera.sh waits for the media devices of the camera sensors
+allow qti_init_shell video_device:chr_file getattr;
+set_prop(qti_init_shell, vendor_ef71_camera_prop)
+
 # init.qcom.early_boot.sh
 allow qti_init_shell proc_boot_reason:file r_file_perms;
 allow qti_init_shell sysfs_leds:file setattr;
