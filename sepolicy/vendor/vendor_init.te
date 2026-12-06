@@ -40,3 +40,6 @@ set_prop(vendor_init, vendor_video_prop);
 allow vendor_init persist_drm_file:lnk_file read;
 
 dontaudit vendor_init debugfs:lnk_file read;
+
+# init.ef71.rc clears the camera sensor flag before the daemon probes
+set_prop(vendor_init, vendor_ef71_camera_prop)
