@@ -1,0 +1,18 @@
+# Mesa and minigbm list /dev/dri for the DRM nodes and read their sysfs
+# uevent. Android 14 lets the GPU users do both; Android 12 only lets them
+# open the nodes
+define(`gpu_users', `{
+    appdomain
+    -isolated_app
+    bootanim
+    dumpstate
+    gpuservice
+    hal_graphics_allocator
+    hal_graphics_composer
+    mediaserver
+    surfaceflinger
+    system_server
+}')
+
+allow gpu_users gpu_device:dir r_dir_perms;
+allow gpu_users sysfs_gpu:file r_file_perms;
