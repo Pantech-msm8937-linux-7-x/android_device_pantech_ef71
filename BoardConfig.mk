@@ -128,9 +128,6 @@ DEVICE_MANIFEST_FILE := \
     $(DEVICE_PATH)/configs/manifest/radio.xml
 DEVICE_MATRIX_FILE := $(DEVICE_PATH)/compatibility_matrix.xml
 
-# HW crypto
-TARGET_HW_DISK_ENCRYPTION := true
-
 # Init
 TARGET_INIT_VENDOR_LIB := //$(DEVICE_PATH):init_pantech_ef71
 TARGET_RECOVERY_DEVICE_MODULES := init_pantech_ef71
