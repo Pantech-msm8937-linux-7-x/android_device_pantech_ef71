@@ -8,7 +8,7 @@ get_prop(domain, vendor_mesa_prop)
 
 # Lookups of services left out of the build, which only find nothing
 dontaudit { hal_nfc_default vendor_dpmd } default_android_hwservice:hwservice_manager find;
-dontaudit { location mm-qcamerad } fwk_sensor_service:service_manager find;
+dontaudit { location mm-qcamerad } sensorservice_service:service_manager find;
 
 # The legacy camera daemon looks the sensor service up through servicemanager
 dontaudit servicemanager mm-qcamerad:binder call;

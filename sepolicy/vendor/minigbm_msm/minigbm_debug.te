@@ -30,7 +30,7 @@ allow system_app vendor_minigbm_debug_prop:file { getattr map open read };
 allow system_server vendor_minigbm_debug_prop:file { getattr map open read };
 
 #============= untrusted_app_xx ==============
-allow appdomain -isolated_app_all vendor_minigbm_debug_prop:file { getattr map open read };
+allow { appdomain -isolated_app } vendor_minigbm_debug_prop:file { getattr map open read };
 
 #============= mediaswcodec ==============
 allow mediaswcodec vendor_minigbm_debug_prop:file { getattr map open read };
