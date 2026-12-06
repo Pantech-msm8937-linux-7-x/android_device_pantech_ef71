@@ -97,10 +97,10 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/component-overrides.xml:$(TARGET_COPY_OUT_VENDOR)/etc/sysconfig/component-overrides.xml
 
-# Bluetooth: the AOSP HAL drives the WCN3660 through the btqcomsmd hci0,
-# whose public address bdaddr sets from the serial number
+# Bluetooth: the AOSP Linux HAL drives the WCN3660 through the btqcomsmd
+# hci0, whose public address bdaddr sets from the serial number
 EF71_PRODUCT_PACKAGES += \
-    android.hardware.bluetooth-service.default \
+    android.hardware.bluetooth@1.1-service.btlinux \
     bdaddr
 
 # Camera: the Qualcomm camera HAL over the camera_v2 stack of the kernel
@@ -112,7 +112,7 @@ EF71_PRODUCT_PACKAGES += \
     libmmcamera_interface \
     libmmjpeg_interface \
     libqomx_core \
-    libstdc++_vendor \
+    libstdc++.vendor \
     vendor.qti.hardware.camera.device@1.0.vendor
 
 PRODUCT_COPY_FILES += \
@@ -165,7 +165,9 @@ EF71_PRODUCT_PACKAGES += \
 
 # Health
 EF71_PRODUCT_PACKAGES += \
-    android.hardware.health-service.qti_recovery
+    android.hardware.health@2.1-impl \
+    android.hardware.health@2.1-impl.recovery \
+    android.hardware.health@2.1-service
 
 # HIDL
 EF71_PRODUCT_PACKAGES += \
