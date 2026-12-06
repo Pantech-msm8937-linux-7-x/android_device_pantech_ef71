@@ -1,0 +1,2 @@
+# The NCI stack of the NFC app looks into the data directory of the HAL
+allow nfc nfc_vendor_data_file:dir search;

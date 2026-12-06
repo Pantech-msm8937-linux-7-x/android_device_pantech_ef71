@@ -15,3 +15,15 @@ dontaudit servicemanager mm-qcamerad:binder call;
 
 # Mesa looks at the primary node too before taking the render node
 dontaudit { appdomain bootanim system_server } graphics_device:chr_file getattr;
+
+# libdmabufheap opens the ION device next to the DMA-BUF heaps in every
+# process it is loaded in; only the camera stack allocates from ION here
+dontaudit {
+    appdomain
+    bootanim
+    hal_graphics_allocator_default
+    hal_graphics_composer_default
+    mediaswcodec
+    surfaceflinger
+    system_server
+} ion_device:chr_file { getattr open read };
