@@ -712,7 +712,10 @@ cam_format_t QCamera3Channel::getStreamDefaultFormat(cam_stream_type_t type)
         streamFormat = CAM_FORMAT_YUV_420_NV21;
         break;
     case CAM_STREAM_TYPE_CALLBACK:
-        streamFormat = CAM_FORMAT_YUV_420_NV21;
+        /* minigbm lays YCbCr_420_888 out as the Venus NV12 (128 byte stride,
+         * 32 line Y plane), where the QTI gralloc made it NV21: the app reads
+         * the planes with the layout of the gralloc. */
+        streamFormat = CAM_FORMAT_YUV_420_NV12_VENUS;
         break;
     case CAM_STREAM_TYPE_RAW:
         streamFormat = CAM_FORMAT_BAYER_MIPI_RAW_10BPP_GBRG;
