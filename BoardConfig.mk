@@ -78,6 +78,9 @@ BOARD_MKBOOTIMG_ARGS := --kernel_offset 0x00008000 --ramdisk_offset 0x01000000 -
 TARGET_KERNEL_CLANG_PATH := $(abspath prebuilts/clang/kernel/aosp/linux-x86/clang-r510928)
 # The CUDA/HIP path flags kernel.mk adds by default trip -Werror in mainline
 KERNEL_CC := CC=clang
+# Link with the LLVM tools of that clang, as kernel.mk does from 21 on: the
+# binutils of the GCC 4.9 prebuilts are too old for the kernel
+KERNEL_LD := LLVM=1
 TARGET_KERNEL_SOURCE := kernel/pantech/msm8937
 TARGET_KERNEL_CONFIG := \
     msm8937_defconfig \
