@@ -72,7 +72,10 @@ BOARD_KERNEL_IMAGE_NAME := Image.gz
 BOARD_KERNEL_APPEND_DTBS := qcom/msm8937-pantech-ef71.dtb
 BOARD_KERNEL_PAGESIZE := 2048
 BOARD_MKBOOTIMG_ARGS := --kernel_offset 0x00008000 --ramdisk_offset 0x01000000 --tags_offset 0x00000100
-TARGET_KERNEL_CLANG_VERSION := r510928
+# The 7.3 kernel needs clang 15 or later: the clang 18 the kernel was
+# brought up with, from the AOSP prebuilts the local manifest adds next to
+# the clang 12 of 19.1
+TARGET_KERNEL_CLANG_PATH := $(abspath prebuilts/clang/kernel/aosp/linux-x86/clang-r510928)
 # The CUDA/HIP path flags kernel.mk adds by default trip -Werror in mainline
 KERNEL_CC := CC=clang
 TARGET_KERNEL_SOURCE := kernel/pantech/msm8937
