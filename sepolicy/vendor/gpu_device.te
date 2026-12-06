@@ -16,3 +16,16 @@ define(`gpu_users', `{
 
 allow gpu_users gpu_device:dir r_dir_perms;
 allow gpu_users sysfs_gpu:file r_file_perms;
+
+# The camera and the codecs map the minigbm buffers of the camera streams
+# and the video frames, which needs the render node: Android 14 grants it,
+# Android 12 does not
+define(`gbm_mappers', `{
+    cameraserver
+    hal_camera_default
+    mediacodec
+    mediaswcodec
+}')
+allow gbm_mappers gpu_device:chr_file rw_file_perms;
+allow gbm_mappers gpu_device:dir r_dir_perms;
+allow gbm_mappers sysfs_gpu:file r_file_perms;
