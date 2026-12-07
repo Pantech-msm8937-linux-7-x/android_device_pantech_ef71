@@ -40,6 +40,14 @@
      overflows and stalls the others. The mono outputs therefore route only
      SLIM RX0.
 
+     The loudspeaker and the earpiece together play stereo: SLIM RX0 feeds
+     the loudspeaker at the bottom and SLIM RX1 the earpiece at the top,
+     through the mix input of INT0 so that its gain (RX0 Mix Digital
+     Volume) is apart from the one of calls on the earpiece. The earpiece
+     is a small receiver: the high-pass filter of that input keeps the bass
+     it cannot play away from it. TinyHAL swaps or mixes the two channels
+     as the phone is turned ("stereo speaker").
+
      The input device paths own AMIC MUX8. TinyHAL applies them only when
      the input device changes, so the stream paths must leave it alone, or
      every recording after the first would read a disconnected ADC.
@@ -59,6 +67,8 @@
             <ctl name="RX1 Digital Volume" val="84"/>
             <ctl name="RX2 Digital Volume" val="84"/>
             <ctl name="RX7 Digital Volume" val="81"/>
+            <ctl name="RX0 Mix Digital Volume" val="96"/>
+            <ctl name="RX INT0_2 HPF cut off" val="CF_NEG_3DB_150HZ"/>
             <ctl name="SpkrLeft PA Volume" val="12"/>
             <ctl name="SpkrLeft DAC Switch" val="1"/>
             <ctl name="SpkrLeft BOOST Switch" val="1"/>
@@ -144,11 +154,14 @@
     <device name="speaker">
         <path name="on">
             <ctl name="SLIM RX0 MUX" val="AIF1_PB"/>
-            <ctl name="SLIM RX1 MUX" val="ZERO"/>
+            <ctl name="SLIM RX1 MUX" val="AIF1_PB"/>
             <ctl name="RX INT7_1 MIX1 INP0" val="RX0"/>
+            <ctl name="RX INT0_2 MUX" val="RX1"/>
+            <ctl name="RX INT0 DEM MUX" val="CLSH_DSM_OUT"/>
         </path>
         <path name="off">
             <ctl name="RX INT7_1 MIX1 INP0" val="ZERO"/>
+            <ctl name="RX INT0_2 MUX" val="ZERO"/>
         </path>
     </device>
 
@@ -241,14 +254,15 @@
 
     <!--
          Call volume and microphone mute: the volume sets the digital gain
-         of the interpolators a call plays on (earpiece INT0, loudspeaker
+         of the interpolators a call plays on (earpiece INT0 and its mix input, loudspeaker
          INT7, headphones the mix inputs of INT1 and INT2) from 6 dB above
          their gain outside calls at the highest volume to 30 dB below
          that; the DSP mutes the microphone of calls.
     -->
     <stream name="global" type="hw" dir="out">
         <set name="voice volume ctls"
-             val="RX0 Digital Volume,RX7 Digital Volume,RX1 Mix Digital Volume,RX2 Mix Digital Volume"/>
+             val="RX0 Digital Volume,RX7 Digital Volume,RX0 Mix Digital Volume,RX1 Mix Digital Volume,RX2 Mix Digital Volume"/>
+        <set name="stereo speaker" val="1"/>
         <set name="voice volume max db" val="6"/>
         <set name="voice volume range db" val="30"/>
         <set name="voice mute ctl" val="Voice Tx Mute"/>
