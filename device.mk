@@ -392,7 +392,7 @@ EF71_PRODUCT_PACKAGES += \
 
 # USB
 EF71_PRODUCT_PACKAGES += \
-    android.hardware.usb@1.3-service.basic
+    android.hardware.usb@1.3-service.ef71
 
 # Vibrator
 EF71_PRODUCT_PACKAGES += \

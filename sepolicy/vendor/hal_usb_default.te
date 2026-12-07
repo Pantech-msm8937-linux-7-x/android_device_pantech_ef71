@@ -1,0 +1,2 @@
+# The OTG adapter is told by the USB-HOST cable of the charger's extcon
+r_dir_file(hal_usb_default, sysfs_extcon)
